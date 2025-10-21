@@ -1,0 +1,29 @@
+def get_subject_grade(marks):
+    """Determines the letter grade for a given mark."""
+    if 90 <= marks <= 100:
+        return 'A'
+    elif 80 <= marks < 90:
+        return 'B'
+    elif 70 <= marks < 80:
+        return 'C'
+    elif 60 <= marks < 70:
+        return 'D'
+    else:
+        return 'F'
+
+def main():
+    subjects = ["English", "Math", "Science", "History", "Art"]
+    subject_marks = {}
+
+    print("Enter marks for each subject:")
+    for subject in subjects:
+        while True:
+            try:
+                marks = int(input(f"Enter {subject} marks: "))
+                if 0 <= marks <= 100:
+                    subject_marks[subject] = marks
+                    break
+                else:
+                    print("Marks must be between 0 and 100.")
+            except ValueError:
+                print("Invalid input. Please enter a number.")
